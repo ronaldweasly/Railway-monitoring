@@ -1,0 +1,135 @@
+services:
+  # --- Infrastructure ---
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    container_name: slcms-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: slcms
+      POSTGRES_USER: slcms
+      POSTGRES_PASSWORD: slcms
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slcms"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: slcms-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- Application Services ---
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: slcms-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://slcms:slcms@postgres:5432/slcms"
+      DATABASE_URL_SYNC: "postgresql://slcms:slcms@postgres:5432/slcms"
+      REDIS_URL: "redis://redis:6379"
+      JWT_SECRET: "${JWT_SECRET:-slcms-dev-secret-change-in-production}"
+      SIMULATOR_URL: "http://simulator:8001"
+      PREDICTOR_URL: "http://predictor:8002"
+      ALERTER_URL: "http://alerter:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    container_name: slcms-simulator
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://slcms:slcms@postgres:5432/slcms"
+      DATABASE_URL_SYNC: "postgresql://slcms:slcms@postgres:5432/slcms"
+      REDIS_URL: "redis://redis:6379"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  predictor:
+    build:
+      context: .
+      dockerfile: predictor/Dockerfile
+    container_name: slcms-predictor
+    ports:
+      - "8002:8002"
+    environment:
+      REDIS_URL: "redis://redis:6379"
+      MODEL_PATH: "/app/models/model_latest.joblib"
+    volumes:
+      - ./models:/app/models:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  alerter:
+    build:
+      context: .
+      dockerfile: alerter/Dockerfile
+    container_name: slcms-alerter
+    ports:
+      - "8003:8003"
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://slcms:slcms@postgres:5432/slcms"
+      DATABASE_URL_SYNC: "postgresql://slcms:slcms@postgres:5432/slcms"
+      REDIS_URL: "redis://redis:6379"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: slcms-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - gateway
+
+  # --- Monitoring ---
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: slcms-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: slcms-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+
+volumes:
+  pgdata:

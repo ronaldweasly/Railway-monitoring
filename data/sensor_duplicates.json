@@ -1,0 +1,122 @@
+[
+  {
+    "loco_id": "WAP-7 30335",
+    "sensor_type": "Engine Temperature",
+    "timestamp": "2026-03-12T10:22:17Z",
+    "sensor_a": 88.7,
+    "sensor_b": 87.9,
+    "sensor_c": 112.4,
+    "deviation": 24.5,
+    "unit": "°C",
+    "validation_status": "Sensor Fault Detected",
+    "remark": "Sensor C reading abnormally high – possible RTD open circuit or cable damage"
+  },
+  {
+    "loco_id": "WDG-4G 49108",
+    "sensor_type": "Engine Temperature",
+    "timestamp": "2026-03-12T10:22:15Z",
+    "sensor_a": 97.2,
+    "sensor_b": 96.8,
+    "sensor_c": 97.5,
+    "deviation": 0.7,
+    "unit": "°C",
+    "validation_status": "Validated",
+    "remark": "All sensors agree – genuinely high temperature condition confirmed"
+  },
+  {
+    "loco_id": "WAG-9 31089",
+    "sensor_type": "Brake Pressure",
+    "timestamp": "2026-03-12T10:22:23Z",
+    "sensor_a": 5.6,
+    "sensor_b": 5.5,
+    "sensor_c": 4.2,
+    "deviation": 1.4,
+    "unit": "bar",
+    "validation_status": "Validated",
+    "remark": "Brake pipe pressure uniformly low across MR and BP gauges"
+  },
+  {
+    "loco_id": "WDP-4D 40231",
+    "sensor_type": "Wheel Vibration",
+    "timestamp": "2026-03-12T10:22:16Z",
+    "sensor_a": 4.6,
+    "sensor_b": 5.8,
+    "sensor_c": 4.4,
+    "deviation": 1.4,
+    "unit": "mm/s",
+    "validation_status": "Calibration Required",
+    "remark": "Sensor B accelerometer drift detected during bench comparison"
+  },
+  {
+    "loco_id": "WAP-7 30167",
+    "sensor_type": "Engine Temperature",
+    "timestamp": "2026-03-12T10:22:33Z",
+    "sensor_a": 95.6,
+    "sensor_b": 96.1,
+    "sensor_c": 118.3,
+    "deviation": 22.7,
+    "unit": "°C",
+    "validation_status": "Sensor Fault Detected",
+    "remark": "Sensor C PT-100 suspected shorted – reading stuck high"
+  },
+  {
+    "loco_id": "WDP-4D 40178",
+    "sensor_type": "Engine Temperature",
+    "timestamp": "2026-03-12T10:22:21Z",
+    "sensor_a": 96.8,
+    "sensor_b": 97.0,
+    "sensor_c": 96.4,
+    "deviation": 0.6,
+    "unit": "°C",
+    "validation_status": "Validated",
+    "remark": "All three thermocouples consistent – genuine overheat confirmed"
+  },
+  {
+    "loco_id": "WAG-9HC 31502",
+    "sensor_type": "Brake Pressure",
+    "timestamp": "2026-03-12T10:22:18Z",
+    "sensor_a": 6.6,
+    "sensor_b": 6.4,
+    "sensor_c": 6.7,
+    "deviation": 0.3,
+    "unit": "bar",
+    "validation_status": "Validated",
+    "remark": "MR pressure within normal range, all transducers agree"
+  },
+  {
+    "loco_id": "WDP-4D 40312",
+    "sensor_type": "Wheel Vibration",
+    "timestamp": "2026-03-12T10:22:30Z",
+    "sensor_a": 5.6,
+    "sensor_b": 5.4,
+    "sensor_c": 14.8,
+    "deviation": 9.4,
+    "unit": "mm/s",
+    "validation_status": "Calibration Required",
+    "remark": "Sensor C accelerometer mounting bolt loose – spurious high reading"
+  },
+  {
+    "loco_id": "WAG-7 27483",
+    "sensor_type": "Engine Temperature",
+    "timestamp": "2026-03-12T10:22:20Z",
+    "sensor_a": 86.9,
+    "sensor_b": 87.2,
+    "sensor_c": 86.5,
+    "deviation": 0.7,
+    "unit": "°C",
+    "validation_status": "Validated",
+    "remark": "Traction motor winding temperature consistent across all phases"
+  },
+  {
+    "loco_id": "WAP-4 22834",
+    "sensor_type": "Brake Pressure",
+    "timestamp": "2026-03-12T10:22:28Z",
+    "sensor_a": 6.5,
+    "sensor_b": 6.3,
+    "sensor_c": 5.1,
+    "deviation": 1.4,
+    "unit": "bar",
+    "validation_status": "Calibration Required",
+    "remark": "Sensor C pressure transducer zero-point drift – needs recalibration at next pit stop"
+  }
+]

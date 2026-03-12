@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Select Train - SLCMS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="selection-card">
+            <div class="card-header text-center">
+                <h3>Select Train and Date</h3>
+            </div>
+            <div class="card-body pt-4">
+                <form method="POST" action="{{ url_for('select_train') }}">
+                    <div class="form-floating mb-3">
+                        <select class="form-select" id="train_pnr" name="train_pnr" required>
+                            <option value="" selected disabled>-- Choose a Train from the list --</option>
+                            {% for train in trains %}
+                                <option value="{{ train.pnr }}">{{ train.name }} (PNR: {{ train.pnr }})</option>
+                            {% endfor %}
+                        </select>
+                        <label for="train_pnr"><i class="fas fa-route me-2"></i>Train</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="date" class="form-control" id="reading_date" name="reading_date" value="{{ today_str }}" required>
+                        <label for="reading_date"><i class="fas fa-calendar-alt me-2"></i>Date</label>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary-custom py-2" name="action" value="dashboard">
+                            <i class="fas fa-tachometer-alt me-2"></i>View Dashboard
+                        </button>
+                        <button type="submit" class="btn btn-success py-2" name="action" value="map" formmethod="get" formaction="{{ url_for('map_view') }}">
+                            <i class="fas fa-map-marked-alt me-2"></i>View on Map
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
