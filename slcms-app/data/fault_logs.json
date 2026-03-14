@@ -1,0 +1,152 @@
+[
+  {
+    "timestamp": "2026-03-12T14:42:11Z",
+    "loco_id": "WDG-4G 49108",
+    "fault_type": "Traction Motor Overheating",
+    "severity": "CRITICAL",
+    "component": "Traction Motor TM-3",
+    "shed": "Visakhapatnam (VSKP)",
+    "zone": "East Coast Railway",
+    "recommended_action": "Isolate TM-3, check armature insulation resistance, inspect brush gear and commutator"
+  },
+  {
+    "timestamp": "2026-03-12T14:43:34Z",
+    "loco_id": "WAP-7 30335",
+    "fault_type": "GTO Thyristor Firing Failure",
+    "severity": "CRITICAL",
+    "component": "Power Converter Module",
+    "shed": "Howrah (HWH)",
+    "zone": "Eastern Railway",
+    "recommended_action": "Check gate driver circuit board, replace thyristor module if snubber circuit shows damage"
+  },
+  {
+    "timestamp": "2026-03-12T14:45:08Z",
+    "loco_id": "WDP-4D 40178",
+    "fault_type": "Turbocharger Surge",
+    "severity": "CRITICAL",
+    "component": "EMD 710G3B Engine – Turbocharger",
+    "shed": "Tughlakabad (TKD)",
+    "zone": "Northern Railway",
+    "recommended_action": "Inspect turbocharger impeller blades, clean air intake filter, check exhaust back pressure"
+  },
+  {
+    "timestamp": "2026-03-12T14:46:22Z",
+    "loco_id": "WAP-7 30167",
+    "fault_type": "Auxiliary Converter Trip",
+    "severity": "CRITICAL",
+    "component": "Static Auxiliary Converter (SAC)",
+    "shed": "Ghaziabad (GZB)",
+    "zone": "Northern Railway",
+    "recommended_action": "Reset SAC, check DC-link capacitor bank and IGBT module for thermal damage"
+  },
+  {
+    "timestamp": "2026-03-12T14:48:15Z",
+    "loco_id": "WAG-9 31089",
+    "fault_type": "Brake Pipe Pressure Leakage",
+    "severity": "CRITICAL",
+    "component": "Brake System – A9 Valve",
+    "shed": "Itarsi (ET)",
+    "zone": "West Central Railway",
+    "recommended_action": "Perform brake pipe continuity test, tighten hose couplings, replace defective A9 distributor valve"
+  },
+  {
+    "timestamp": "2026-03-12T14:50:03Z",
+    "loco_id": "WDP-4D 40231",
+    "fault_type": "Crankcase Overpressure",
+    "severity": "CRITICAL",
+    "component": "EMD 16-710G3B Diesel Engine",
+    "shed": "Erode (ED)",
+    "zone": "Southern Railway",
+    "recommended_action": "Engine shut down for liner and piston ring inspection, check crankcase blowby detector"
+  },
+  {
+    "timestamp": "2026-03-12T14:52:41Z",
+    "loco_id": "WAG-9 31156",
+    "fault_type": "Wheel Flat Detection",
+    "severity": "WARNING",
+    "component": "Wheel Set – Axle 2",
+    "shed": "Kazipet (KZJ)",
+    "zone": "South Central Railway",
+    "recommended_action": "Measure flat spot depth with profile gauge, re-profile wheel if flat exceeds 60mm length"
+  },
+  {
+    "timestamp": "2026-03-12T14:54:18Z",
+    "loco_id": "WAP-7 30218",
+    "fault_type": "Pantograph Contact Strip Wear",
+    "severity": "WARNING",
+    "component": "Pantograph – Faiveley AM-12",
+    "shed": "Ghaziabad (GZB)",
+    "zone": "Northern Railway",
+    "recommended_action": "Inspect carbon contact strip thickness, replace if below 8mm wear limit"
+  },
+  {
+    "timestamp": "2026-03-12T14:56:05Z",
+    "loco_id": "WAG-7 27483",
+    "fault_type": "Tap Changer Contact Erosion",
+    "severity": "WARNING",
+    "component": "On-Load Tap Changer (OLTC)",
+    "shed": "Bhusaval (BSL)",
+    "zone": "Central Railway",
+    "recommended_action": "Inspect tap changer contacts during next C-schedule, measure contact resistance"
+  },
+  {
+    "timestamp": "2026-03-12T14:58:33Z",
+    "loco_id": "WAP-4 22834",
+    "fault_type": "Axle Bearing Temperature Rise",
+    "severity": "WARNING",
+    "component": "Roller Bearing – Axle 3",
+    "shed": "Erode (ED)",
+    "zone": "Southern Railway",
+    "recommended_action": "Cross-check with WILD (Wheel Impact Load Detector) data, open axle box for lubrication check"
+  },
+  {
+    "timestamp": "2026-03-12T15:00:12Z",
+    "loco_id": "WDP-4D 40312",
+    "fault_type": "Fuel Injector Imbalance",
+    "severity": "WARNING",
+    "component": "EMD Unit Injector – Cylinder 9",
+    "shed": "Vatva (BRC)",
+    "zone": "Western Railway",
+    "recommended_action": "Test injector pop pressure and spray pattern, replace injector if deviation exceeds 5%"
+  },
+  {
+    "timestamp": "2026-03-12T15:02:48Z",
+    "loco_id": "WAG-9HC 31478",
+    "fault_type": "Cooling Fan Motor Trip",
+    "severity": "WARNING",
+    "component": "Traction Motor Blower Fan",
+    "shed": "Bhusaval (BSL)",
+    "zone": "Central Railway",
+    "recommended_action": "Check blower motor contactor and overload relay, inspect fan blade balance"
+  },
+  {
+    "timestamp": "2026-03-12T15:04:22Z",
+    "loco_id": "WAG-9HC 31502",
+    "fault_type": "Transformer Oil Temperature Rise",
+    "severity": "WARNING",
+    "component": "Main Transformer – Oil Pump",
+    "shed": "Vadodara (BRC)",
+    "zone": "Western Railway",
+    "recommended_action": "Check oil level in conservator, test oil pump motor, verify radiator fan operation"
+  },
+  {
+    "timestamp": "2026-03-12T15:06:10Z",
+    "loco_id": "WAP-7 30447",
+    "fault_type": "Speed Sensor Signal Dropout",
+    "severity": "WARNING",
+    "component": "Wheel Speed Sensor – WSP System",
+    "shed": "Howrah (HWH)",
+    "zone": "Eastern Railway",
+    "recommended_action": "Clean sensor head, check cable continuity to WSP control unit, verify air gap setting"
+  },
+  {
+    "timestamp": "2026-03-12T15:08:44Z",
+    "loco_id": "WAG-9 31234",
+    "fault_type": "Compressor Air Dryer Malfunction",
+    "severity": "WARNING",
+    "component": "Auxiliary Air Compressor – HAD",
+    "shed": "Visakhapatnam (VSKP)",
+    "zone": "East Coast Railway",
+    "recommended_action": "Replace desiccant cartridge, test purge valve operation, check dew point at outlet"
+  }
+]

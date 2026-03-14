@@ -1,0 +1,241 @@
+SLCMS MASTER EXPLAINER (NON-TECHNICAL VERSION)
+=============================================
+
+Project Name
+------------
+SLCMS = Smart Locomotive Condition Monitoring System.
+
+What This Project Does (In Simple Words)
+----------------------------------------
+This app is a control center for railway operations teams. It helps people:
+1. Watch train health in near real-time.
+2. Detect early warning signs before a breakdown.
+3. See where trains are on a map.
+4. Prioritize maintenance work.
+5. Understand alerts quickly using clear dashboards.
+6. Ask questions in plain language using the AI assistant.
+
+Think of it like a "health monitor + early warning system" for locomotives.
+
+
+How It Works at a High Level
+----------------------------
+The system has multiple parts working together:
+1. Simulator: creates realistic sensor data (temperature, vibration, brake pressure, etc.).
+2. Predictor: runs the machine-learning model and estimates failure risk.
+3. Alerter: converts risky situations into actionable alerts.
+4. Gateway/API: central traffic manager for data between services and frontend.
+5. Frontend dashboard: where users view everything.
+6. Database + Redis: stores data and moves live streams quickly.
+
+In short:
+Sensor-like data -> ML prediction -> Alerts and recommendations -> Dashboard views.
+
+
+Tools and Technologies Used
+---------------------------
+Frontend (what users see):
+- React + TypeScript
+- Vite
+- Charts and map libraries
+
+Backend/services:
+- Python
+- FastAPI microservices (Gateway, Predictor, Simulator, Alerter)
+- Flask app for AI assistant integration mode
+
+Data and infrastructure:
+- PostgreSQL/TimescaleDB
+- Redis streams
+- Docker Compose (for full stack)
+
+Machine learning:
+- Scikit-learn
+- RandomForest classifier
+- IsolationForest (anomaly support)
+- Joblib (model file storage)
+
+Monitoring:
+- Prometheus
+- Grafana
+
+
+Who This Is For
+---------------
+- Operations control room teams
+- Maintenance planners
+- Reliability engineers
+- Supervisors and decision-makers
+
+
+Page-by-Page Guide (What Each Page Means)
+-----------------------------------------
+1. Login
+   - Secure entry to the platform.
+
+2. Dashboard
+   - Main overview of fleet condition.
+   - Shows key counts (running units, active alerts, fleet health).
+   - Includes the AI assistant panel.
+
+3. Fleet Monitor
+   - Train-by-train health visibility.
+   - Good for spotting top-risk locomotives quickly.
+
+4. Telemetry
+   - Sensor-level trends and live readings.
+   - Useful for seeing whether a train is improving or degrading.
+
+5. Predictive Maintenance
+   - Maintenance queue based on risk windows.
+   - Helps decide "who to service first".
+
+6. Fault Diagnostics
+   - Fault history and current fault feed.
+   - Gives probable issue type and recommended action.
+
+7. Alert Center
+   - Consolidated alerts with severity levels.
+   - Supports quick triage and response prioritization.
+
+8. Duplicate Sensors
+   - Finds repeated or conflicting sensor entries.
+   - Improves data quality and trust in analytics.
+
+9. Network Map
+   - Geographical train view over real route lines.
+   - Helps teams understand where high-risk trains are physically located.
+
+10. Analytics
+    - Trends and deeper analysis across the fleet.
+    - Supports planning and management decisions.
+
+11. ML Model Monitor
+    - Displays ML model status (running/deploying/failed), version, and metrics.
+    - Shows model architecture summary and feature set.
+
+12. DevOps Pipeline
+    - Technical health of pipeline/services (latency, throughput, uptime).
+    - Useful for system reliability checks.
+
+13. Locomotive Detail (opened from lists)
+    - Full drill-down for one locomotive.
+    - Includes diagnostics, trend context, and action hints.
+
+14. Settings
+    - System-level controls and operational preferences.
+
+
+AI Assistant (Non-Technical Use)
+--------------------------------
+The AI assistant can answer questions in normal language such as:
+- "Which engines are most critical right now?"
+- "Show me maintenance queue."
+- "Compare two engines."
+- "Give me fleet summary."
+
+It also supports context memory for follow-up questions.
+
+
+How the ML Model Is Trained (Simple Explanation)
+------------------------------------------------
+Goal:
+Predict whether a locomotive is normal or at risk.
+
+Model classes:
+- Class 0: Normal
+- Class 1: Engine Overheating Risk
+- Class 2: Brake Failure Risk
+- Class 3: Vibration Anomaly
+
+Training process:
+1. Read historical training data from CSV.
+2. Build extra useful signals (derived features), not just raw sensor values.
+3. Split data into training and testing sets.
+4. Scale numeric values for stable model behavior.
+5. Train RandomForest model.
+6. Evaluate using accuracy, F1, and AUC metrics.
+7. Save versioned model files (for example: model_v2, model_latest).
+8. Store feature importance so users can see why a prediction happened.
+
+Why this matters:
+- It does not only predict "risk", it also helps explain "what contributed most".
+
+
+What Happens During Live Prediction
+-----------------------------------
+1. New reading arrives.
+2. Features are extracted.
+3. Model predicts class and confidence.
+4. Failure probability is calculated.
+5. Component health scores are generated.
+6. Top contributing factors are returned.
+7. Alerting logic can escalate if risk is high.
+
+
+Important Clarification for Non-Technical Users
+------------------------------------------------
+- "Model running" means the prediction service is active and model is loaded.
+- "Failed" on UI can mean either real service issue OR simulated status in demo mode.
+- If in doubt, use the live model health endpoint check done by the monitor page.
+
+
+General Questions a Non-Technical User Can Ask
+-----------------------------------------------
+1. Is the fleet safe right now?
+2. Which trains need immediate attention?
+3. What should maintenance do first today?
+4. Are alerts increasing or decreasing?
+5. Which route/region has more risk?
+6. Is a particular train improving over time?
+7. How confident is the model in this prediction?
+8. Which factor caused this warning (temperature, vibration, brake pressure)?
+
+
+Trick Questions (and How to Answer Correctly)
+---------------------------------------------
+1. Trick: "If model accuracy is high, every prediction is correct."
+   Correct answer: No. High accuracy means generally good performance, not perfection.
+
+2. Trick: "No alert means no risk at all."
+   Correct answer: Not always. Some risks may be emerging but not yet above alert thresholds.
+
+3. Trick: "A train marked warning must fail soon."
+   Correct answer: Warning means increased risk, not guaranteed failure.
+
+4. Trick: "AI assistant is always right."
+   Correct answer: It helps decision-making, but operations should still verify with dashboard evidence.
+
+5. Trick: "Model version changed, so operations behavior should change immediately."
+   Correct answer: Not always. Compare metrics and monitor impact before policy changes.
+
+6. Trick: "If one metric is healthy, the train is healthy."
+   Correct answer: Health depends on combined indicators, not one number.
+
+7. Trick: "Pipeline failed means train operations failed."
+   Correct answer: Pipeline failure is a system issue; field operations may still continue using fallback/rule logic.
+
+8. Trick: "Manual inspection is unnecessary when ML is available."
+   Correct answer: ML supports decisions; it does not replace engineering judgment and inspections.
+
+
+Business Value (Why This Matters)
+---------------------------------
+1. Prevents unplanned downtime.
+2. Reduces surprise failures.
+3. Improves maintenance scheduling.
+4. Helps use manpower and spares better.
+5. Improves safety and reliability confidence.
+
+
+Limitations (Honest View)
+-------------------------
+1. Data quality strongly affects prediction quality.
+2. Simulated environments may not perfectly match field reality.
+3. Model needs periodic retraining and monitoring.
+4. Human validation remains essential for high-impact decisions.
+
+
+One-Line Summary
+----------------
+SLCMS is a practical early-warning and decision-support platform that turns locomotive sensor signals into understandable risk insights, maintenance priorities, and action-ready operations dashboards.

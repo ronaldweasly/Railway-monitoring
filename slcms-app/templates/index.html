@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SLCMS{% endblock %}
+
+{% block content %}
+<div class="dashboard-header fade-in">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h1 class="dashboard-title">System Dashboard</h1>
+            <p class="text-muted mb-0 fs-5">Real-time locomotive monitoring and analytics</p>
+        </div>
+        <div class="text-end">
+            <small class="text-muted">Last updated: <span id="lastUpdate" class="fw-bold">--:--:--</span></small>
+        </div>
+    </div>
+    
+    <div class="train-selection-card">
+        <div class="train-info">
+            <div class="train-details">
+                {% if selected_train %}
+                    <h6>Viewing: <strong>{{ selected_train.name }}</strong> (PNR: <span id="currentTrainPnr">{{ selected_train.pnr }}</span>)</h6>
+                    <small class="text-muted">Location: <strong>{{ selected_train.current_location }}</strong> • Date: <span id="currentDateDisplay">{{ selected_date_str }}</span></small>
+                {% else %}
+                     <h6>No Train Selected</h6>
+                     <small class="text-muted">Please select a train to view its data.</small>
+                {% endif %}
+            </div>
+            <a href="{{ url_for('select_train') }}" class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-edit me-1"></i> Change Train/Date
+            </a>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn btn-success-custom" id="startSimulationBtn"><i class="fas fa-play me-2"></i><span>Start Simulation</span></button>
+        <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addReadingModal"><i class="fas fa-plus me-2"></i><span>Add Reading</span></button>
+        <button class="btn btn-warning-custom" id="exportReportBtn"><i class="fas fa-download me-2"></i><span>Export Report</span></button>
+    </div>
+</div>
+
+<div class="status-cards slide-in">
+    <div class="status-card unknown" id="overallStatusCard">
+        <div class="status-card-icon overall-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="status-value" id="overallStatusValue">--</div>
+        <div class="status-label">Overall Status</div>
+    </div>
+    <div class="status-card unknown" id="tempStatusCard">
+        <div class="status-card-icon temp-icon"><i class="fas fa-thermometer-half"></i></div>
+        <div class="status-value" id="currentTemp">--</div>
+        <div class="status-label">Temperature (°C)</div>
+    </div>
+    <div class="status-card unknown" id="vibStatusCard">
+        <div class="status-card-icon vibration-icon"><i class="fas fa-wave-square"></i></div>
+        <div class="status-value" id="currentVibration">--</div>
+        <div class="status-label">Vibration (mm/s)</div>
+    </div>
+    <div class="status-card unknown" id="pressureStatusCard">
+        <div class="status-card-icon pressure-icon"><i class="fas fa-tachometer-alt"></i></div>
+        <div class="status-value" id="currentPressure">--</div>
+        <div class="status-label">Brake Pressure (bar)</div>
+    </div>
+</div>
+
+<div class="charts-section fade-in">
+    <div class="chart-card">
+        <div class="chart-header"><h5 class="chart-title">Temperature Trend</h5><div class="chart-value" id="tempChartValue">--</div></div>
+        <div style="position: relative; height: 250px;"><canvas id="tempChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+        <div class="chart-header"><h5 class="chart-title">Vibration Analysis</h5><div class="chart-value" id="vibrationChartValue">--</div></div>
+        <div style="position: relative; height: 250px;"><canvas id="vibrationChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+        <div class="chart-header"><h5 class="chart-title">Pressure Monitoring</h5><div class="chart-value" id="pressureChartValue">--</div></div>
+        <div style="position: relative; height: 250px;"><canvas id="pressureChart"></canvas></div>
+    </div>
+</div>
+
+<div class="data-table-container slide-in">
+    <div class="table-header">
+        <h5 class="table-title">Historical Data Log</h5>
+        <div class="table-search"><input type="text" placeholder="Search..." id="tableSearch"></div>
+    </div>
+    <div class="table-responsive">
+        <table class="custom-table">
+            <thead><tr><th>Timestamp</th><th>Temperature</th><th>Vibration</th><th>Brake Pressure</th><th>Status</th></tr></thead>
+            <tbody id="dataTableBody">
+                <tr><td colspan="5" class="text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="mt-2 text-muted">Loading data...</div></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="addReadingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Add New Sensor Reading</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <form id="addReadingForm">
+                    <input type="hidden" name="train_pnr" value="{{ selected_train.pnr if selected_train else '' }}">
+                    <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="temperature" name="temperature" placeholder="Temperature" required><label for="temperature"><i class="fas fa-thermometer-half me-2"></i>Engine Temperature (°C)</label></div>
+                    <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="vibration" name="vibration" placeholder="Vibration" required><label for="vibration"><i class="fas fa-wave-square me-2"></i>Vibration Level (mm/s)</label></div>
+                    <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="brake_pressure" name="brake_pressure" placeholder="Brake Pressure" required><label for="brake_pressure"><i class="fas fa-tachometer-alt me-2"></i>Brake Pressure (bar)</label></div>
+                    <div class="d-flex gap-2 mt-4"><button type="button" class="btn btn-secondary flex-fill" data-bs-dismiss="modal"><i class="fas fa-times me-2"></i>Cancel</button><button type="submit" class="btn btn-primary-custom flex-fill"><i class="fas fa-save me-2"></i>Add Reading</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let tempChartInstance, vibrationChartInstance, pressureChartInstance;
+        let simulationInterval = null;
+
+        const currentTrainPnr = "{{ selected_train.pnr if selected_train else '' }}";
+        const currentDate = "{{ selected_date_str if selected_date_str else '' }}";
+
+        const statusClassMap = { 'Good': 'good', 'Warning': 'warning', 'Critical': 'critical', 'Unknown': 'unknown' };
+
+        const updateStatusCards = (data, overallStatus) => {
+            const latestReading = data.length > 0 ? data[data.length - 1] : null;
+            document.getElementById('overallStatusValue').textContent = overallStatus;
+            document.getElementById('overallStatusCard').className = `status-card ${statusClassMap[overallStatus]}`;
+            
+            if (latestReading) {
+                document.getElementById('currentTemp').textContent = latestReading.temperature.toFixed(1);
+                document.getElementById('currentVibration').textContent = latestReading.vibration.toFixed(1);
+                document.getElementById('currentPressure').textContent = latestReading.brake_pressure.toFixed(1);
+                document.getElementById('tempChartValue').textContent = `${latestReading.temperature.toFixed(1)}°C`;
+                document.getElementById('vibrationChartValue').textContent = `${latestReading.vibration.toFixed(1)} mm/s`;
+                document.getElementById('pressureChartValue').textContent = `${latestReading.brake_pressure.toFixed(1)} bar`;
+                document.getElementById('lastUpdate').textContent = new Date(latestReading.timestamp).toLocaleTimeString();
+                
+                ['tempStatusCard', 'vibStatusCard', 'pressureStatusCard'].forEach(id => {
+                    const card = document.getElementById(id);
+                    if (card) card.className = `status-card ${statusClassMap[latestReading.status]}`;
+                });
+            } else {
+                ['currentTemp', 'currentVibration', 'currentPressure', 'tempChartValue', 'vibrationChartValue', 'pressureChartValue'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = '--';
+                });
+                ['tempStatusCard', 'vibStatusCard', 'pressureStatusCard', 'overallStatusCard'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.className = 'status-card unknown';
+                });
+            }
+        };
+
+        const createOrUpdateChart = (instance, ctx, data, color, labels) => {
+            const options = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { color: '#64748b', font: {weight: 500} } }, x: { grid: { display: false }, ticks: { color: '#64748b', font: {weight: 500} } } } };
+            if (instance) {
+                instance.data.labels = labels;
+                instance.data.datasets[0].data = data;
+                instance.update('none');
+            } else {
+                instance = new Chart(ctx, { type: 'line', data: { labels, datasets: [{ data, borderColor: color, backgroundColor: color.replace('1)', '0.2)'), fill: true, tension: 0.4, pointRadius: 2, pointBackgroundColor: color }] }, options });
+            }
+            return instance;
+        };
+
+        const updateDashboard = async () => {
+            if (!currentTrainPnr || !currentDate) return;
+            try {
+                const response = await fetch(`/api/data?pnr=${currentTrainPnr}&date=${currentDate}`);
+                if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+                const { data, chart_data, overall_status } = await response.json();
+
+                updateStatusCards(data, overall_status);
+
+                const dataTableBody = document.getElementById('dataTableBody');
+                dataTableBody.innerHTML = '';
+                if (data.length === 0) {
+                    dataTableBody.innerHTML = '<tr><td colspan="5" class="text-center py-4">No data available for this train and date.</td></tr>';
+                } else {
+                    data.slice().reverse().forEach(r => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `<td>${new Date(r.timestamp).toLocaleString()}</td><td>${r.temperature.toFixed(1)}°C</td><td>${r.vibration.toFixed(1)} mm/s</td><td>${r.brake_pressure.toFixed(1)} bar</td><td><span class="status-badge status-${r.status.toLowerCase()}">${r.status}</span></td>`;
+                        dataTableBody.appendChild(row);
+                    });
+                }
+
+                tempChartInstance = createOrUpdateChart(tempChartInstance, document.getElementById('tempChart').getContext('2d'), chart_data.temperature, 'rgba(239, 68, 68, 1)', chart_data.labels);
+                vibrationChartInstance = createOrUpdateChart(vibrationChartInstance, document.getElementById('vibrationChart').getContext('2d'), chart_data.vibration, 'rgba(59, 130, 246, 1)', chart_data.labels);
+                pressureChartInstance = createOrUpdateChart(pressureChartInstance, document.getElementById('pressureChart').getContext('2d'), chart_data.brake_pressure, 'rgba(16, 185, 129, 1)', chart_data.labels);
+
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                document.getElementById('dataTableBody').innerHTML = '<tr><td colspan="5" class="text-center text-danger py-4">Failed to load data.</td></tr>';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (currentTrainPnr && currentDate) { updateDashboard(); }
+
+            const addReadingForm = document.getElementById('addReadingForm');
+            const submitButton = addReadingForm.querySelector('button[type="submit"]');
+            addReadingForm.addEventListener('submit', async function(event) {
+                event.preventDefault();
+                if (!currentTrainPnr) { showToast('Error', 'No train selected.', 'danger'); return; }
+                
+                const originalButtonText = submitButton.innerHTML;
+                submitButton.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Adding...`;
+                submitButton.disabled = true;
+
+                try {
+                    const response = await fetch('/add_reading', { method: 'POST', body: new FormData(this) });
+                    const result = await response.json();
+                    if (response.ok) {
+                        bootstrap.Modal.getInstance(document.getElementById('addReadingModal')).hide();
+                        this.reset();
+                        showToast('Success', result.message, 'success');
+                        updateDashboard();
+                    } else { showToast('Error', result.message || 'Unknown error.', 'danger'); }
+                } catch (error) { showToast('Network Error', 'Could not add reading.', 'danger'); }
+                finally {
+                    submitButton.innerHTML = originalButtonText;
+                    submitButton.disabled = false;
+                }
+            });
+
+            const startSimulationBtn = document.getElementById('startSimulationBtn');
+            const toggleSimulation = () => {
+                if (simulationInterval) {
+                    clearInterval(simulationInterval);
+                    simulationInterval = null;
+                    startSimulationBtn.innerHTML = '<i class="fas fa-play me-2"></i> <span>Start Simulation</span>';
+                    showToast('Info', 'Simulation stopped.', 'info');
+                } else {
+                    if (!currentTrainPnr) { showToast('Warning', 'Please select a train first.', 'warning'); return; }
+                    startSimulationBtn.innerHTML = '<i class="fas fa-stop me-2"></i> <span>Stop Simulation</span>';
+                    showToast('Info', `Simulation started for PNR ${currentTrainPnr}.`, 'info');
+                    
+                    const simulateAndRefresh = async () => {
+                        try {
+                            const response = await fetch('/simulate_reading', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ train_pnr: currentTrainPnr }) });
+                            if (!response.ok) throw new Error('API failed');
+                            const data = await response.json();
+                            if (data.status === 'success') { updateDashboard(); } 
+                            else { throw new Error(data.message); }
+                        } catch (error) {
+                            showToast('Error', `Simulation failed: ${error.message}`, 'danger');
+                            toggleSimulation();
+                        }
+                    };
+                    simulateAndRefresh();
+                    simulationInterval = setInterval(simulateAndRefresh, 5000);
+                }
+            };
+            startSimulationBtn.addEventListener('click', toggleSimulation);
+
+            document.getElementById('exportReportBtn').addEventListener('click', () => window.location.href = '/export');
+            
+            document.getElementById('tableSearch').addEventListener('keyup', function() {
+                const searchValue = this.value.toLowerCase();
+                document.querySelectorAll('#dataTableBody tr').forEach(row => {
+                    row.style.display = row.textContent.toLowerCase().includes(searchValue) ? '' : 'none';
+                });
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin - SLCMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="selection-card">
+            <div class="card-header"><h3>Configure Health Thresholds</h3></div>
+            <div class="card-body pt-4">
+                <form method="POST">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-thermometer-half text-danger me-2"></i>Engine Temperature (°C)</h5>
+                            <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="temp_warning" name="temp_warning" value="{{ thresholds.temp_warning }}" required><label for="temp_warning">Warning Threshold (Above)</label></div>
+                            <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="temp_critical" name="temp_critical" value="{{ thresholds.temp_critical }}" required><label for="temp_critical">Critical Threshold (Above)</label></div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-wave-square text-primary me-2"></i>Vibration Level (mm/s)</h5>
+                            <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="vib_warning" name="vib_warning" value="{{ thresholds.vib_warning }}" required><label for="vib_warning">Warning Threshold (Above)</label></div>
+                            <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="vib_critical" name="vib_critical" value="{{ thresholds.vib_critical }}" required><label for="vib_critical">Critical Threshold (Above)</label></div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-tachometer-alt text-success me-2"></i>Brake Pressure (bar)</h5>
+                            <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="pressure_warning" name="pressure_warning" value="{{ thresholds.pressure_warning }}" required><label for="pressure_warning">Warning Threshold (Below)</label></div>
+                            <div class="form-floating mb-3"><input type="number" step="0.1" class="form-control" id="pressure_critical" name="pressure_critical" value="{{ thresholds.pressure_critical }}" required><label for="pressure_critical">Critical Threshold (Below)</label></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100 mt-3 py-2"><i class="fas fa-save me-2"></i>Save Thresholds</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

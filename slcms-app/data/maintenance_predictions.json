@@ -1,0 +1,102 @@
+[
+  {
+    "loco_id": "WDG-4G 49108",
+    "class_code": "WDG-4G",
+    "component": "Traction Motor TM-3",
+    "failure_probability": 0.91,
+    "estimated_failure_time_hours": 4,
+    "severity": "critical",
+    "shed": "Visakhapatnam (VSKP)",
+    "recommended_action": "Isolate TM-3 winding, perform insulation resistance test with megger, prepare replacement armature"
+  },
+  {
+    "loco_id": "WDP-4D 40178",
+    "class_code": "WDP-4D",
+    "component": "Turbocharger Assembly",
+    "failure_probability": 0.87,
+    "estimated_failure_time_hours": 5,
+    "severity": "critical",
+    "shed": "Tughlakabad (TKD)",
+    "recommended_action": "Replace turbocharger cartridge, inspect exhaust manifold gaskets and clean aftercooler"
+  },
+  {
+    "loco_id": "WAP-7 30167",
+    "class_code": "WAP-7",
+    "component": "Auxiliary Converter (SAC)",
+    "failure_probability": 0.83,
+    "estimated_failure_time_hours": 6,
+    "severity": "critical",
+    "shed": "Ghaziabad (GZB)",
+    "recommended_action": "Replace IGBT module in SAC, check DC-link capacitor ESR values and gate driver PCB"
+  },
+  {
+    "loco_id": "WAP-7 30335",
+    "class_code": "WAP-7",
+    "component": "Power Converter GTO Module",
+    "failure_probability": 0.79,
+    "estimated_failure_time_hours": 8,
+    "severity": "critical",
+    "shed": "Howrah (HWH)",
+    "recommended_action": "Replace GTO thyristor phase module, test snubber circuit capacitors and discharge resistors"
+  },
+  {
+    "loco_id": "WDP-4D 40231",
+    "class_code": "WDP-4D",
+    "component": "Diesel Engine Piston Rings",
+    "failure_probability": 0.76,
+    "estimated_failure_time_hours": 10,
+    "severity": "warning",
+    "shed": "Erode (ED)",
+    "recommended_action": "Measure crankcase blowby rate, schedule piston ring and liner replacement during POH"
+  },
+  {
+    "loco_id": "WAG-9 31089",
+    "class_code": "WAG-9",
+    "component": "Brake Compressor A9 Valve",
+    "failure_probability": 0.72,
+    "estimated_failure_time_hours": 12,
+    "severity": "warning",
+    "shed": "Itarsi (ET)",
+    "recommended_action": "Overhaul A9 distributor valve, replace sealing rings and test valve response at 5 kg/cm²"
+  },
+  {
+    "loco_id": "WDP-4D 40312",
+    "class_code": "WDP-4D",
+    "component": "Fuel Injection System",
+    "failure_probability": 0.68,
+    "estimated_failure_time_hours": 14,
+    "severity": "warning",
+    "shed": "Vatva (BRC)",
+    "recommended_action": "Replace unit injectors on cylinders 8 and 9, recalibrate injection timing"
+  },
+  {
+    "loco_id": "WAG-9 31156",
+    "class_code": "WAG-9",
+    "component": "Wheel Profile",
+    "failure_probability": 0.64,
+    "estimated_failure_time_hours": 18,
+    "severity": "warning",
+    "shed": "Kazipet (KZJ)",
+    "recommended_action": "Re-profile wheel set on axle 2 using CNC wheel lathe, measure flange thickness and tread hollow"
+  },
+  {
+    "loco_id": "WAG-7 27483",
+    "class_code": "WAG-7",
+    "component": "Tap Changer Contacts",
+    "failure_probability": 0.58,
+    "estimated_failure_time_hours": 22,
+    "severity": "warning",
+    "shed": "Bhusaval (BSL)",
+    "recommended_action": "Dress tap changer contacts, measure contact drop at all 32 positions, replace worn contacts"
+  },
+  {
+    "loco_id": "WAP-4 22834",
+    "class_code": "WAP-4",
+    "component": "Axle Bearing – Axle 3",
+    "failure_probability": 0.55,
+    "estimated_failure_time_hours": 24,
+    "severity": "warning",
+    "shed": "Erode (ED)",
+    "recommended_action": "Open axle box, inspect bearing rollers and race for spalling, repack with fresh grease"
+  }
+]

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Login - SLCMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="selection-card">
+            <div class="card-header text-center">
+                
+                <!-- DLW Logo Added Here -->
+                <img src="{{ url_for('static', filename='img/dlw_logo.png') }}" alt="Indian Railways Logo" class="mb-4" style="max-width: 220px; height: auto;">
+
+                <h3>Login to SLCMS</h3>
+            </div>
+            <div class="card-body pt-4">
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Username" required autofocus>
+                        <label for="username"><i class="fas fa-user me-2"></i>Username</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                        <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100 py-2"><i class="fas fa-sign-in-alt me-2"></i>Login</button>
+                </form>
+                <p class="mt-3 text-center text-muted">
+                    Don't have an account? <a href="{{ url_for('register') }}" class="fw-bold">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

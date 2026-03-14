@@ -1,0 +1,56 @@
+Design a premium, light-mode frontend UI with a warm organic glassmorphism aesthetic.
+
+VISUAL STYLE:
+- Background: warm sand/cream gradient (e.g. #f9f4ee → #ede0d1), NOT white or grey
+- Floating ambient orbs: large radial gradients in warm orange/peach (#e8671a, #f5a05a) 
+  with blur(80px), slowly drifting via CSS animation
+- Subtle grain texture overlay at ~3% opacity on top of everything
+- All cards/panels: frosted glass effect — background rgba(255,252,248,0.58), 
+  border 1px solid rgba(255,255,255,0.75), backdrop-filter blur(24-32px), 
+  warm box-shadow (rgba(100,70,40,0.10)), border-radius 20-28px
+- NO dark backgrounds, NO purple gradients, NO sharp corners
+
+TYPOGRAPHY:
+- Display/headings: Playfair Display (serif, use italic for emphasis)
+- UI labels & body: Plus Jakarta Sans (weight 300–500)
+- Accent numbers/logo: DM Serif Display
+- Avoid: Inter, Roboto, Arial, Space Grotesk
+
+COLOR PALETTE:
+- Background: #f2ece4 (sand), #faf8f5 (warm white)
+- Accent: #e8671a (orange), #f5a05a (peach), #f4c49a (light peach)
+- Text: #1a1714 (ink), #3a332d (ink2), #9a9088 (muted), #b5a898 (stone)
+- Cards: rgba(255,252,248,0.55–0.70)
+
+COMPONENTS TO INCLUDE:
+- Frosted navbar with warm backdrop blur, pill-shaped CTA button in dark ink
+- Floating UI card stack in hero (overlapping cards, slight rotation, 
+  each a different frost level — one with an orange orb blob inside)
+- Stat blocks as frosted pills/cards
+- Section cards: rounded frost panels, hover lift (translateY -4–5px) 
+  + orange bottom-line reveal via scaleX transition
+- Process steps with circular numbered dots that fill orange on hover
+- Testimonials as frosted quote cards with Playfair italic quote text
+- CTA as a centered frost card with ambient orbs inside it
+- Pill-shaped buttons (border-radius: 100px), dark ink primary + outline ghost secondary
+
+MOTION & INTERACTION:
+- Page load: staggered fadeUp animations (opacity 0→1 + translateY 30px→0)
+- Scroll reveal: IntersectionObserver with 0.08s stagger between siblings
+- Hover: smooth translateY lift + box-shadow deepens, no abrupt jumps
+- Ambient orbs: slow infinite float animations (14–22s ease-in-out, 40–80px drift)
+- All transitions: 0.3–0.4s ease
+
+LAYOUT:
+- Max content width ~1280px, padding 48px horizontal
+- Hero: 2-column grid (copy left, card stack right)
+- Services/features: 3-column grid of frost cards
+- Generous whitespace — sections breathe with 100–140px vertical padding
+- Footer: 2-column (brand left, link columns right), warm tinted background
+
+TECHNICAL:
+- Single HTML file with embedded CSS + JS
+- CSS custom properties for all colors
+- No frameworks needed — pure HTML/CSS/JS
+- Fonts via Google Fonts
+- Mobile responsive at 900px breakpoint

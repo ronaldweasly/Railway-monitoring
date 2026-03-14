@@ -1,0 +1,88 @@
+<!-- templates/report_template.html -->
+{% extends "base.html" %}
+
+{# Do not show navbar or other base elements when downloaded as a standalone report #}
+{% block head_extra %}
+    <style>
+        /* Specific styles for the report to override/supplement base styles */
+        body { font-family: 'Inter', sans-serif; margin: 2em; background-color: #fff !important; color: #1e293b; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; color: #1e293b; font-weight: 600; }
+        .table-danger { background-color: #f8d7da; }
+        .table-warning { background-color: #fff3cd; }
+        .table-success { background-color: #d4edda; }
+        .badge { display: inline-block; padding: .35em .65em; font-size: .75em; font-weight: 700; line-height: 1; color: #fff; text-align: center; white-space: nowrap; vertical-align: baseline; border-radius: .25rem; background-color: #212529; }
+        /* Hide navbar and flash messages for the downloadable report */
+        .navbar, .alert-container { display: none !important; }
+
+        /* Report specific badges to match dashboard */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 2px solid;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-good {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .status-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .status-critical {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+    </style>
+{% endblock %}
+
+{% block title %}SLCMS Health Report{% endblock %}
+
+{% block content %}
+    <h1>Smart Locomotive Condition Monitoring - Health Report</h1>
+    <p><strong>Report Generated:</strong> {{ now.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Temperature (°C)</th>
+                <th>Vibration (mm/s)</th>
+                <th>Brake Pressure (bar)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reading in data %}
+            <tr class="status-{{ reading.status.lower() }}"> {# Applied status class to row #}
+                <td>{{ reading.timestamp }}</td>
+                <td>{{ reading.temperature }}</td>
+                <td>{{ reading.vibration }}</td>
+                <td>{{ reading.brake_pressure }}</td>
+                <td><span class="status-badge status-{{ reading.status.lower() }}">{{ reading.status }}</span></td> {# Applied status class to badge #}
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center;">No data available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block scripts_extra %}{% endblock %} {# No extra scripts needed for the static report #}

@@ -1,0 +1,62 @@
+{
+  "version": "v2",
+  "accuracy": 1.0,
+  "f1_macro": 1.0,
+  "auc": 1.0,
+  "report": {
+    "Normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 281.0
+    },
+    "Engine Overheating Risk": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 38.0
+    },
+    "Brake Failure Risk": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    },
+    "Vibration Anomaly": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 41.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    }
+  },
+  "feature_importances": {
+    "temperature": 0.1058,
+    "brake_pressure": 0.1108,
+    "vibration": 0.1185,
+    "fuel_consumption": 0.0104,
+    "speed": 0.0005,
+    "temp_rolling_avg": 0.049,
+    "temp_rate_of_change": 0.1162,
+    "vib_rolling_std": 0.1789,
+    "pressure_rolling_min": 0.1441,
+    "speed_normalized": 0.0004,
+    "vib_fft_energy": 0.0144,
+    "temp_vib_interaction": 0.0689,
+    "brake_margin": 0.082
+  },
+  "training_samples": 2000,
+  "trained_at": "2026-03-12T16:54:34.378456+00:00"
+}
